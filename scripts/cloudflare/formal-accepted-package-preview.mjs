@@ -8,6 +8,15 @@ import packageMedia from '../../cloudflare/static-recovery/package-media-restora
 const sha = bytes => createHash('sha256').update(bytes).digest('hex')
 const origin = 'https://www.jnqjourney.com'
 
+export async function packageReleasePublicContentDigest(feeds) {
+  const copy = structuredClone(feeds)
+  const database = copy['database.json']
+  delete database.inventory
+  const visible = new Set(database.locations.map(location => String(location.id)))
+  copy['location-slugs.json'] = Object.fromEntries(Object.entries(copy['location-slugs.json']).filter(([id]) => visible.has(id)))
+  return formalDigest(copy)
+}
+
 export async function prepareAcceptedPackagePreview({ job, live, inventory, approval, cloud, workspace }) {
   const { previewId, manifestSha256, gitCommit } = approval.acceptedPackagePreview
   assert.match(previewId, /^[a-f0-9-]{36}$/)
@@ -15,7 +24,7 @@ export async function prepareAcceptedPackagePreview({ job, live, inventory, appr
   assert.equal(job.payload.approvals.length, 1)
   assert.deepEqual(job.payload.approvals[0], { kind: 'media', key: 'package-images', version: job.payload.packageMediaRevision, action: 'publish' })
   assert.equal(job.payload.packageMediaRevision, await formalDigest(packageMedia))
-  assert.equal(await formalDigest(job.payload.feeds), await formalDigest(live.source.feeds), 'PACKAGE_RELEASE_FEEDS_CHANGED')
+  assert.equal(await packageReleasePublicContentDigest(job.payload.feeds), await packageReleasePublicContentDigest(live.source.feeds), 'PACKAGE_RELEASE_FEEDS_CHANGED')
   assert.equal(job.payload.media.length, 0)
   assert.ok(Object.values(job.payload.removed).every(items => items.length === 0))
   assert.ok(inventory?.routes?.length && inventory.mediaPaths?.length)
