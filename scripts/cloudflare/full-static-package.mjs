@@ -4,6 +4,7 @@ import { createHash } from 'node:crypto'
 import { mkdir, open, readFile, readdir, symlink } from 'node:fs/promises'
 import path from 'node:path'
 import { fingerprint } from './recovery-sources.mjs'
+import { verifyLocalStaticAnalytics } from './static-analytics.mjs'
 
 const json = file => readFile(file, 'utf8').then(JSON.parse)
 
@@ -34,6 +35,7 @@ export async function buildFullStaticPackage({ workspace, directory, manifest, m
     assert.match(buildLog, /at linkFinalMediaToExport/, 'EXPORT_COMPLETION_NOT_PROVEN')
     const exported = path.join(source, 'out')
     await readFile(path.join(exported, '404.html'))
+    await verifyLocalStaticAnalytics(exported)
     assert.equal((await readdir(path.join(exported, 'media/static'))).length, 0, 'MEDIA_LINK_PHASE_ALREADY_STARTED')
     assert.equal(path.resolve(process.env.JNQ_RECOVERY_OUTPUT), directory)
     process.env.JNQ_RECOVERY_VERIFIED_MEDIA = mediaRoot
@@ -58,6 +60,7 @@ export async function buildFullStaticPackage({ workspace, directory, manifest, m
 }
 
 export async function readVerifiedFullPackage(directory, manifest) {
+  await verifyLocalStaticAnalytics(path.join(directory, 'deploy'))
   const evidence = await json(path.join(directory, 'verification.json'))
   const media = await json(path.join(directory, 'media-approval-gate.json'))
   assert.ok(evidence.passed && evidence.functions === 0 && media.finalPackageVerified)

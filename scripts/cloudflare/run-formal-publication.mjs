@@ -14,6 +14,8 @@ import { getFormalKey } from './formal-read-source.mjs'
 import { formalPublisherTick } from './formal-publisher-core.mjs'
 import { buildFormalQueuedSite } from './formal-queued-build.mjs'
 import { prepareAcceptedPackagePreview, submitAcceptedPackagePreview, verifyAcceptedPackageMedia } from './formal-accepted-package-preview.mjs'
+import { verifyLocalStaticAnalytics } from './static-analytics.mjs'
+import { prepareGa4Release, submitGa4Release, verifyGa4Release } from './formal-ga4-release.mjs'
 import { buildLocationSlug } from '../../lib/location-routing.ts'
 import { readFormalFreeHeadroom } from './formal-publication-cost.mjs'
 import { requireSingleReleaseSettings, requireSingleJobApproval, restoreSingleReleaseHold } from '../../cloudflare/admin-preview/formal-single-release.mjs'
@@ -176,6 +178,10 @@ async function watch(workspace, root, settings, approvedRelease) {
       await checkCosts()
       const current = await live()
       const baseline = current.source
+      if (job.payload.staticRelease) {
+        assert.ok(!approvedRelease.acceptedPackagePreview)
+        return prepareGa4Release({ job, live: current, cloud, workspace })
+      }
       if (approvedRelease.acceptedPackagePreview) {
         const inventory = current.routes?.length ? current : await queue.read('_publication/baseline-inventory/' + baseline.revision + '.json')
         return prepareAcceptedPackagePreview({ job, live: current, inventory, approval: approvedRelease, cloud, workspace })
@@ -214,7 +220,7 @@ async function watch(workspace, root, settings, approvedRelease) {
       assert.equal(project.canonical_deployment?.id, current.deploymentId || settings.expectedCurrentProductionId, 'FORMAL_PRODUCTION_CHANGED')
       assert.deepEqual([...project.domains].sort(), ['jnqjourney-static-recovery-candidate.pages.dev', 'www.jnqjourney.com', 'jnqjourney.com'].sort())
       for (const cfg of Object.values(project.deployment_configs)) for (const type of ['env_vars','r2_buckets','kv_namespaces','d1_databases','services','durable_object_namespaces']) assert.equal(Object.keys(cfg[type] || {}).length, 0)
-      const commit = approvedRelease.acceptedPackagePreview?.gitCommit ?? sha(job.id + ':' + attempt).slice(0, 40)
+      const commit = job.payload.staticRelease?.gitCommit ?? approvedRelease.acceptedPackagePreview?.gitCommit ?? sha(job.id + ':' + attempt).slice(0, 40)
       return { ...job, attempt, built, branch: project.production_branch, commit, submittedAt: new Date().toISOString(), beforeConfig: configDigest(project) }
     },
     savePending: record => writeFile(pendingFile, JSON.stringify(record), { flag: 'wx' }),
@@ -223,9 +229,13 @@ async function watch(workspace, root, settings, approvedRelease) {
       const project = await cloud('')
       assert.equal(project.canonical_deployment?.id, approvedRelease.expectedProductionId, 'FORMAL_APPROVED_PRODUCTION_CHANGED')
       assert.equal(configDigest(project), record.beforeConfig, 'FORMAL_PAGES_CONFIGURATION_CHANGED')
+      if (record.payload.staticRelease) {
+        return submitGa4Release({ record, cloud, settings, token: cloudToken, account: ACCOUNT, cloudBase, run })
+      }
       if (approvedRelease.acceptedPackagePreview) {
         return submitAcceptedPackagePreview({ record, settings, token: cloudToken, account: ACCOUNT, cloudBase, run })
       }
+      await verifyLocalStaticAnalytics(record.built.output)
       await writeFile(path.join(root, 'wrangler.jsonc'), JSON.stringify({ name: 'jnqjourney-static-recovery-candidate', pages_build_output_dir: record.built.output }))
       // Wrangler reuses content-addressed assets in this same Pages project.
       await run(process.execPath, [settings.wranglerCli, 'pages', 'deploy', record.built.output, '--project-name',
@@ -276,6 +286,7 @@ async function watch(workspace, root, settings, approvedRelease) {
       }
       for (const name of record.payload.media) assert.equal(sha(await get(fixed.origin, '/media/static/' + name)), name.split('.')[0])
       if (approvedRelease.acceptedPackagePreview) await verifyAcceptedPackageMedia(get)
+      if (record.payload.staticRelease) await verifyGa4Release({ record, deployment, cloud, get })
     },
     async alreadyCommitted(record, deployment) { const current = await live(); return current?.id === record.id && current.deploymentId === deployment.id },
     async commit(record, deployment) {

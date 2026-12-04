@@ -31,6 +31,8 @@ Capture performs bounded public SELECTs and authority-pointer reads, checks befo
 
 Stages reuse `prepare-static-candidate.mjs --recovery`, `build-candidate.mjs --recovery`, `package-candidate.mjs --recovery` and `verify-static-candidate.mjs --recovery`. Logs and result receipts stay in the run directory. The new orchestration entry was syntax/guard checked; each underlying stage was actually executed for the accepted candidate. It was not used to repeat the whole build just to test the wrapper.
 
+The Windows publisher's static build embeds the public ID of the existing JnQ Web GA4 stream from `scripts/cloudflare/static-analytics.mjs`. The build and publisher check the Chinese App Router and English Pages Router output for that ID and the Google Tag loader. Preview promotion checks the same assets on the accepted Preview. The tag runs only on the production domains and eligible pages. Manual `page_view` tracking relies on the existing stream setting that keeps browser-history-based page views off.
+
 Only `jnqjourney-static-recovery-candidate` Preview is allowed. The deployer refuses Production canonical/deployments, Git autodeployment, custom domains, Secrets or bindings. It uploads plain files. After ambiguous submission or receipt failure, **do not redeploy blindly**:
 
 ```powershell

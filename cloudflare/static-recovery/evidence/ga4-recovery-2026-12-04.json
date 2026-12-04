@@ -1,0 +1,33 @@
+{
+  "baselineCommit": "15633378",
+  "baselineDeployment": "4c4e7e20-524a-45cb-9c15-e8792f3dd95d",
+  "measurementId": "G-CP6YQH8L2L",
+  "productionBeforeRepair": {
+    "sampledRoutes": 6,
+    "googleTagRequests": 0,
+    "ga4CollectRequests": 0,
+    "tagAssistantDetectedTags": 0,
+    "legacyStatsEndpoints": "404"
+  },
+  "localAcceptance": {
+    "browserAssertionsPassed": 32,
+    "regressionTestsPassed": 27,
+    "googleTagStatus": 200,
+    "pageViewRoutes": ["/", "/spot/turtle-alley-636", "/notes/malaysia-turtle-night-terengganu", "/guide/malaysia-east-coast-route3-10d9n", "/packages", "/packages/batam-3d2n", "/packages/batam-3d2n/amazing-promo-499", "/spot/shibuya-sky-359", "/en", "/en/spot/turtle-alley-636"],
+    "conversionEvents": ["package_view", "package_option_view", "package_whatsapp_click", "package_enquiry_start", "trip_click"],
+    "browserCollectInterceptedLocally": true,
+    "legacyStatsRequests": 0,
+    "tagSuppressed": ["preview host", "admin", "preview query", "draft query", "opt-out", "bot"]
+  },
+  "releaseBuild": {
+    "nextBuildAndTypeCheck": "passed",
+    "htmlRenderedMarkupMatchesProduction": 1350,
+    "englishRouteDataMatchesProductionPageProps": 670,
+    "mediaPathsReused": 4547,
+    "historicalMediaPaths": 4515,
+    "restoredPackageMediaPaths": 32,
+    "imagesInUploadDelta": 0,
+    "pagesManifestFileCount": 9612,
+    "planSha256": "c19b6c01075be99ebe65ad467a6538a42701264638df93eb8e204e0d9263396e"
+  }
+}

@@ -2,14 +2,14 @@ const test = require('node:test')
 const assert = require('node:assert/strict')
 const { loader } = require('./helpers/spot-travel-loader.cjs')
 
-function browser({ host = 'www.jnqjourney.com', blockedStorage = false, agent = 'Mozilla/5.0 Chrome/130.0 Mobile Safari/537.36' } = {}) {
+function browser({ host = 'www.jnqjourney.com', blockedStorage = false, agent = 'Mozilla/5.0 Chrome/130.0 Mobile Safari/537.36', env = {} } = {}) {
   const saved = new Map(), calls = [], events = []
   const location = { hostname: host, origin: `https://${host}`, pathname: '/en/spot/the-bund-449', search: '?utm_source=google&utm_medium=organic' }
   const window = { location, localStorage: {
     getItem: k => { if (blockedStorage) throw Error('denied'); return saved.get(k) || null },
     setItem: (k, v) => { if (blockedStorage) throw Error('denied'); saved.set(k, v) },
   }, matchMedia: () => ({ matches: true }), gtag: (...args) => events.push(args) }
-  const load = loader({}, { window, document: { referrer: 'https://www.google.com/' }, navigator: { userAgent: agent },
+  const load = loader({}, { window, document: { referrer: 'https://www.google.com/' }, navigator: { userAgent: agent }, process: { env },
     fetch: async (url, init) => { calls.push({ url, body: JSON.parse(init.body) }); return new Response('{}') } })
   return { load, calls, saved, events, location }
 }
@@ -55,6 +55,40 @@ test('Spot click uses existing conversion events plus first-party delivery', () 
   assert.deepEqual(b.calls.map(c => c.body.eventName), ['related_guide_click', 'package_cta_click'])
 })
 
+test('static registration queues early package and Affiliate events without calling legacy APIs', () => {
+  const id = 'G-CP6YQH8L2L'
+  const b = browser({ env: { NEXT_PUBLIC_STATIC_EXPORT: '1', NEXT_PUBLIC_GA_MEASUREMENT_ID: id } })
+  const { trackEvent } = b.load('lib/analytics.ts')
+  trackEvent('package_view', { package_slug: 'batam-3d2n' })
+  trackEvent('package_whatsapp_click')
+  trackEvent('klook_click')
+  b.load('lib/page-view.ts').recordPageView('/en')
+  assert.equal(b.calls.length, 0)
+  assert.deepEqual(b.events.map(e => e[0]), ['js', 'config', 'event', 'event', 'event'])
+  assert.ok(b.events.slice(2).every(e => e[2].send_to === id))
+  b.saved.set('jnq_exclude_analytics', '1')
+  trackEvent('package_view')
+  assert.equal(b.events.length, 5)
+})
+
+test('Windows static build pins the original GA4 stream and rejects exports missing it', async () => {
+  const { GA4_MEASUREMENT_ID, staticBuildEnvironment, verifyStaticAnalytics } = await import('../scripts/cloudflare/static-analytics.mjs')
+  const id = 'G-CP6YQH8L2L'
+  assert.equal(GA4_MEASUREMENT_ID, id)
+  const env = staticBuildEnvironment({ PATH: 'node', SUPABASE_SERVICE_ROLE_KEY: 'fixture' })
+  assert.equal(env.NEXT_PUBLIC_GA_MEASUREMENT_ID, id)
+  assert.equal(env.NEXT_PUBLIC_STATIC_EXPORT, '1')
+  assert.equal(env.SUPABASE_SERVICE_ROLE_KEY, undefined)
+  assert.throws(() => staticBuildEnvironment({ NEXT_PUBLIC_GA_MEASUREMENT_ID: 'G-OTHER' }), /STATIC_BUILD_GA4_STREAM_CHANGED/)
+
+  const readAsset = async file => file.endsWith('.html')
+    ? '<script src="/_next/static/chunks/' + (file === '/en.html' ? 'pages' : 'app') + '.js" async></script>'
+    : 'www.googletagmanager.com/gtag/js?id= send_page_view ' + id
+  await verifyStaticAnalytics(readAsset)
+  await assert.rejects(verifyStaticAnalytics(async file => (await readAsset(file)).replace(id, '')), /STATIC_BUILD_GA4_ID_MISSING/)
+  await assert.rejects(verifyStaticAnalytics(async file => file.endsWith('/pages.js') ? '' : readAsset(file)), /GA4_ID_MISSING_\/en.html/)
+})
+
 test('page-view API uses request UA, rejects Preview/hidden routes and preserves valid fields without live writes', async () => {
   const inserted = []
   const load = loader({ '@supabase/supabase-js': { createClient: () => ({ from: table => ({ insert: async row => { inserted.push({ table, row }); return {} } }) }) } },
@@ -71,7 +105,7 @@ test('page-view API uses request UA, rejects Preview/hidden routes and preserves
 })
 
 // Execute the actual adapters with deterministic React lifecycle hooks. No GA
-// network or database is used; delayed script readiness is part of the test.
+// network or database is used.
 function hooks() {
   const values = [], dependencies = [], cleanup = [], pending = []
   let cursor = 0
@@ -85,21 +119,24 @@ function hooks() {
     unmount() { cleanup.forEach(fn => fn?.()) },
   }
 }
-test('GA waits for script readiness and emits one manual page_view per navigation', () => {
+test('GA queues one manual page_view per route and carries the previous eligible URL', () => {
   const h = hooks(), calls = [], window = { location: { origin: 'https://www.jnqjourney.com' }, gtag: (...args) => calls.push(args) }
-  const load = loader({ react: h.react, 'next/script': 'script', '@/lib/analytics': { isAnalyticsAllowed: path => !path.includes('/admin') } }, { window, document: { title: 'The Bund' } })
+  const load = loader({ react: h.react, 'next/script': 'script', '@/lib/analytics': {
+    initializeGoogleAnalytics: id => load('lib/analytics.ts').initializeGoogleAnalytics(id),
+    isAnalyticsAllowed: path => !path?.includes('/admin'),
+  } }, { window, document: { title: 'The Bund' } })
   const Component = load('components/AnalyticsScripts.tsx').default
   const props = { measurementId: 'G-CP6YQH8L2L', pagePath: '/en/spot/the-bund-449' }
   h.render(Component, props)
   const tree = h.render(Component, props)
-  assert.equal(calls.length, 0)
-  const inline = tree.props.children.find(child => child.props.id === 'google-analytics')
-  new Function('window', inline.props.children)(window)
+  assert.match(tree.props.src, /googletagmanager\.com/)
   assert.equal(calls.find(c => c[0] === 'config')[2].send_page_view, false)
-  inline.props.onReady(); h.render(Component, props); h.render(Component, props)
+  h.render(Component, props)
   h.render(Component, { ...props, pagePath: '/en/guide/route' })
   h.render(Component, props)
   assert.deepEqual(calls.filter(c => c[1] === 'page_view').map(c => c[2].page_path), [props.pagePath, '/en/guide/route', props.pagePath])
+  assert.equal(calls.filter(c => c[1] === 'page_view')[1][2].page_referrer, window.location.origin + props.pagePath)
+  assert.equal(calls.filter(c => c[0] === 'config').length, 1)
   h.render(Component, { ...props, pagePath: '/en/admin' })
   assert.equal(window['ga-disable-G-CP6YQH8L2L'], true)
   h.render(Component, props); h.render(Component, props)

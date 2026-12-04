@@ -15,6 +15,7 @@ export function deriveContentMeta(path: string) {
 }
 
 export function recordPageView(path: string) {
+  if (process.env.NEXT_PUBLIC_STATIC_EXPORT === '1') return
   const trackedPath = path.split('#')[0]
   if (!isAnalyticsAllowed(trackedPath)) { lastPath = ''; return }
   if (lastPath === trackedPath) return

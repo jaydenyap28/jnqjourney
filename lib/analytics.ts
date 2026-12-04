@@ -3,6 +3,30 @@
 import { PRODUCTION_ANALYTICS_HOSTS, isAnalyticsBot, isAnalyticsPath } from './analytics-policy'
 import { readAnalyticsStorage, writeAnalyticsStorage } from './analytics-storage'
 
+declare global {
+  interface Window {
+    dataLayer: unknown[]
+    gtag?: (...args: unknown[]) => void
+    [key: `ga-disable-${string}`]: boolean | undefined
+  }
+}
+
+const googleAnalyticsId = process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID?.trim()
+let configuredGoogleAnalyticsId: string | undefined
+
+// Queue mount and click events while the tag downloads.
+export function initializeGoogleAnalytics(measurementId: string) {
+  if (!/^G-[A-Z0-9]+$/.test(measurementId)) return
+  if (configuredGoogleAnalyticsId !== measurementId || !window.gtag) {
+    window.dataLayer ||= []
+    window.gtag ||= function () { window.dataLayer.push(arguments) }
+    window.gtag('js', new Date())
+    window.gtag('config', measurementId, { anonymize_ip: true, send_page_view: false })
+    configuredGoogleAnalyticsId = measurementId
+  }
+  return window.gtag
+}
+
 export type AnalyticsEventName =
   | 'whatsapp_click'
   | 'about_whatsapp_click'
@@ -207,19 +231,22 @@ export function getAnalyticsTrackingContext(): AnalyticsTrackingContext {
 export function trackEvent(name: AnalyticsEventName, params: AnalyticsEventParams = {}) {
   if (!isAnalyticsAllowed()) return
 
-  const context = getAnalyticsTrackingContext()
   const safeParams = Object.fromEntries(
     Object.entries({
       ...params,
-      device_type: params.device_type || context.deviceType,
+      device_type: params.device_type || getDeviceType(),
     }).filter(([, value]) => value !== undefined && value !== null && value !== '')
   )
 
-  if (typeof window.gtag === 'function') {
-    try { window.gtag('event', name, safeParams) } catch { /* Analytics must not block a link. */ }
+  try {
+    const gtag = googleAnalyticsId ? initializeGoogleAnalytics(googleAnalyticsId) : window.gtag
+    if (gtag) gtag('event', name, googleAnalyticsId ? { ...safeParams, send_to: googleAnalyticsId } : safeParams)
+  } catch {
+    // Analytics must not block a link.
   }
 
-  if (FIRST_PARTY_EVENTS.has(name)) {
+  if (process.env.NEXT_PUBLIC_STATIC_EXPORT !== '1' && FIRST_PARTY_EVENTS.has(name)) {
+    const context = getAnalyticsTrackingContext()
     const query = window.location.search
     const path = `${window.location.pathname}${query || ''}`
     void fetch('/api/analytics-event', {

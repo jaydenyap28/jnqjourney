@@ -4,6 +4,7 @@ import { mkdir, readFile, writeFile } from 'node:fs/promises'
 import path from 'node:path'
 import { formalDigest } from '../../cloudflare/admin-preview/formal-publication.mjs'
 import packageMedia from '../../cloudflare/static-recovery/package-media-restoration.json' with { type: 'json' }
+import { verifyStaticAnalytics } from './static-analytics.mjs'
 
 const sha = bytes => createHash('sha256').update(bytes).digest('hex')
 const origin = 'https://www.jnqjourney.com'
@@ -34,6 +35,13 @@ export async function prepareAcceptedPackagePreview({ job, live, inventory, appr
   assert.equal(preview.uses_functions, false)
   assert.match(preview.url, /^https:\/\/[a-f0-9]+\.jnqjourney-static-recovery-candidate\.pages\.dev$/)
   assert.equal(await formalDigest(preview.files), manifestSha256, 'APPROVED_PREVIEW_MANIFEST_CHANGED')
+  await verifyStaticAnalytics(async file => {
+    assert.ok(Object.hasOwn(preview.files, file), 'APPROVED_PREVIEW_GA4_ASSET_MISSING')
+    const urlPath = { '/index.html': '/', '/en.html': '/en' }[file] ?? file
+    const response = await fetch(preview.url + urlPath, { redirect: 'error', cache: 'no-store', signal: AbortSignal.timeout(20000) })
+    assert.ok(response.ok, 'APPROVED_PREVIEW_GA4_ASSET_UNAVAILABLE')
+    return response.text()
+  })
   assert.ok(Object.keys(production.files).every(file => Object.hasOwn(preview.files, file)))
   for (const file of inventory.mediaPaths) assert.equal(preview.files[file], production.files[file])
   const newMedia = Object.keys(preview.files).filter(file => file.startsWith('/media/static/') && !production.files[file]).sort()
