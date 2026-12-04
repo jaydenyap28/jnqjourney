@@ -29,5 +29,24 @@
     "imagesInUploadDelta": 0,
     "pagesManifestFileCount": 9612,
     "planSha256": "c19b6c01075be99ebe65ad467a6538a42701264638df93eb8e204e0d9263396e"
+  },
+  "productionAfterRepair": {
+    "deployedCommit": "47cf85dbc55f72e4a8d7f50ad4f892eb54753c39",
+    "deployment": "e7ffe82c-8210-4524-95be-8da47abeeb57",
+    "productionSubmissions": 1,
+    "oneShotReceiptReconciled": true,
+    "productionHoldRestored": true,
+    "googleTagStatus": 200,
+    "browserSamplesEachEmittingOnePageView": ["/", "/spot/turtle-alley-636", "/notes/malaysia-turtle-night-terengganu", "/guide/malaysia-east-coast-route3-10d9n", "/packages", "/packages/batam-3d2n", "/en"],
+    "legacyStatsRequests": 0,
+    "tagAssistantConnected": true,
+    "tagAssistantTagsFound": 1,
+    "tagAssistantDestination": "G-CP6YQH8L2L",
+    "controlledAnalyticsVisits": 1,
+    "realtimeReceived": { "event": "page_view", "path": "/privacy", "views": 1 },
+    "debugViewDeviceObserved": false,
+    "analyticsDataFiltersChanged": false,
+    "rollbackDeploymentEligibleAtReconciliation": true,
+    "cloudflareUsageGatePassed": true
   }
 }
