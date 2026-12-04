@@ -13,11 +13,13 @@ import { normalizeNotePayload } from '../../lib/note-payload'
 import { normalizeGuidePayload } from '../../lib/guide-payload'
 import { prepareFormalSlugEdit, projectFormalSlugs } from './formal-slugs.mjs'
 import { createFormalDirectMedia } from './formal-direct-media.mjs'
+import packageMedia from '../static-recovery/package-media-restoration.json'
 
 export function createFormalServices({ db, anonKey, scope, settings, env }: any) {
   assertFormalScope(scope)
   const origin = `https://${scope.projectRef}.supabase.co`
   const queue = publicationStore(db, scope.storageBucket, 16 * 1024 * 1024)
+  const packageMediaRevision = formalDigest(packageMedia)
   const fixtureTargets = () => { try { return JSON.parse(env('JNQ_FORMAL_MEDIA_TEST_TARGETS')) } catch { throw new FormalError(503, 'FORMAL_PRIVATE_FIXTURE_BOUNDARY_UNKNOWN') } }
   async function verifyPrivate() {
     if (!settings.privateAuthorityReady || !settings.anonymousBoundaryReady) throw new FormalError(503, 'FORMAL_PRIVATE_RESOURCES_NOT_APPROVED')
@@ -135,7 +137,7 @@ export function createFormalServices({ db, anonKey, scope, settings, env }: any)
       if (!/^[a-f0-9]{64}$/.test(id || '')) throw new FormalError(400, 'FORMAL_REVIEW_JOB_REQUIRED')
       const job = await queue.job(id!)
       if (!job) throw new FormalError(404, 'FORMAL_REVIEW_JOB_NOT_FOUND')
-      const review = await formalReleaseReview({job,current:await authority(baseline),baseline,targets:fixtureTargets()})
+      const review = await formalReleaseReview({job,current:await authority(baseline),baseline,targets:fixtureTargets(),packageMediaRevision:await packageMediaRevision})
       for (const name of job.payload.media) await media.verifyIdentity(name)
       const rollbackMedia: string[] = []
       for (const name of Object.keys(baseline.media || {}).filter(name=>!job.payload.media.includes(name))) {
@@ -147,7 +149,7 @@ export function createFormalServices({ db, anonKey, scope, settings, env }: any)
     }
     if (request.method === 'GET' && url.pathname.endsWith('/catalog')) {
       const current = await authority(baseline)
-      return formalPublicationCatalog(current, baseline, (kind: string,row:any) => kind === 'note' ? normalizeNotePayload(row) : normalizeGuidePayload(row,{enforceBudgetTotal:true}))
+      return formalPublicationCatalog(current, baseline, (kind: string,row:any) => kind === 'note' ? normalizeNotePayload(row) : normalizeGuidePayload(row,{enforceBudgetTotal:true}), await packageMediaRevision)
     }
     if (request.method === 'GET') {
       const job = await queue.latest()
@@ -170,13 +172,13 @@ export function createFormalServices({ db, anonKey, scope, settings, env }: any)
       const latest = await queue.latest()
       const progress = latest && await queue.progress(latest.id)
       if (!latest || body.id !== latest.id || progress?.state !== 'failed' || progress.retryable !== true) throw new FormalError(409, 'FORMAL_RETRY_NOT_ALLOWED')
-      await verifyFormalJob(latest, current, baseline.revision)
+      await verifyFormalJob(latest, current, baseline.revision, await packageMediaRevision)
       await reserveFormalRetry(queue, latest, progress, actor)
       return { id: latest.id, state: 'queued' }
     }
     let job
     try { job = await makeFormalPublication({ authority: current, baseline, selection: body.selection,
-      approvedRemovalDigest: body.approvedRemovalDigest, requestedBy: actor,
+      approvedRemovalDigest: body.approvedRemovalDigest, requestedBy: actor, packageMediaRevision: await packageMediaRevision,
       projectDocument: (kind: string, row: any) => kind === 'note' ? normalizeNotePayload(row) : normalizeGuidePayload(row, { enforceBudgetTotal: true }) }) }
     catch (error) {
       if (error instanceof FormalError && error.code === 'FORMAL_NO_PUBLIC_CHANGES') {
@@ -188,7 +190,7 @@ export function createFormalServices({ db, anonKey, scope, settings, env }: any)
     for (const name of job.payload.media) await media.verifyIdentity(name)
     assertFormalFixtureExclusion(job.payload,fixtureTargets())
     const { job: saved, duplicate } = await enqueueFormalJob(queue, job, baseline.revision)
-    await verifyFormalJob(saved, current, baseline.revision)
+    await verifyFormalJob(saved, current, baseline.revision, await packageMediaRevision)
     return { id: saved.id, duplicate, state: 'queued', releaseHeld: env('JNQ_FORMAL_EXECUTION_ENABLED') !== 'true' }
   }
   async function runner(request: Request) {
@@ -215,7 +217,7 @@ export function createFormalServices({ db, anonKey, scope, settings, env }: any)
     if (!job || job.id !== id) throw new FormalError(409, 'FORMAL_QUEUED_VERSION_CHANGED')
     if (action === 'verify' && !name) {
       const current=await authority(baseline)
-      await verifyFormalJob(job,current,baseline.revision)
+      await verifyFormalJob(job,current,baseline.revision,await packageMediaRevision)
       for (const asset of job.payload.media) await media.verifyIdentity(asset)
       return Response.json({ revision: id }, { headers: { 'Cache-Control': 'private, no-store' } })
     }

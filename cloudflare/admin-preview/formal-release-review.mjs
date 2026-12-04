@@ -12,8 +12,8 @@ export function assertFormalFixtureExclusion(payload, targets) {
       JSON.stringify(payload.feeds).includes(revokedTestImage)) throw new FormalError(409, 'FORMAL_PRIVATE_TEST_CONTENT_EXCLUDED')
 }
 
-export async function formalReleaseReview({job,current,baseline,targets}) {
-  await verifyFormalJob(job,current,baseline.revision)
+export async function formalReleaseReview({job,current,baseline,targets,packageMediaRevision}) {
+  await verifyFormalJob(job,current,baseline.revision,packageMediaRevision)
   assertFormalFixtureExclusion(job.payload,targets)
   const fields={spot:['database.json','locations','id'],note:['notes.json','notes','slug'],guide:['guides.json','guides','slug']}
   const changes={added:[],modified:[],hidden:[]}, expected={}
@@ -37,6 +37,7 @@ export async function formalReleaseReview({job,current,baseline,targets}) {
   }
   return {jobId:job.id,contentFingerprint:await formalDigest(job.payload),authorityFingerprint:job.payload.authorityRevision,
     baselineRevision:job.payload.baselineRevision,requestedAt:job.requestedAt,changes,expectedPublicContent:expected,
+    packageMediaRevision:job.payload.packageMediaRevision,
     newMedia:job.payload.media.filter(name=>!baseline.media?.[name]),retainedControlledMedia:job.payload.media.filter(name=>baseline.media?.[name]),
     fixtureExclusion:'PASS',rollback:{baselineEligible:rollbackWithdrawals.length===0,withdrawals:rollbackWithdrawals,requiresFreshCheck:true},
     productionSubmitted:false,queueClaimed:false}

@@ -18,7 +18,8 @@ const eligible = (kind, row) => !!row && (kind === 'spot' ? row.id !== 450 && pu
 const publicFields = SPOT_FIELDS.filter(key => !['review_jayden', 'review_qing', 'is_visited', 'created_at'].includes(key))
 export const projectFormalPublicSpot = row => Object.fromEntries(publicFields.filter(key => Object.hasOwn(row, key)).map(key => [key, row[key]]))
 const publicSpot = projectFormalPublicSpot
-export async function formalPublicationCatalog(authority, baseline, projectDocument) {
+const packageMediaChoice = revision => ({ kind: 'media', key: 'package-images', version: revision, action: 'publish' })
+export async function formalPublicationCatalog(authority, baseline, projectDocument, packageMediaRevision) {
   const items = []
   const counts = { added: 0, modified: 0, hidden: 0 }
   for (const [kind, list] of Object.entries(lists)) {
@@ -37,9 +38,13 @@ export async function formalPublicationCatalog(authority, baseline, projectDocum
     // Missing authoritative records must never be silently retained.
     for (const [key, row] of old) { counts.hidden++; items.push({kind,key,title:row.title || row.name_cn || row.name, version:null,eligible:false,change:'hidden',status:'来源缺失，需人工处理'}) }
   }
+  if (packageMediaRevision && packageMediaRevision !== baseline.packageMediaRevision) {
+    items.push({ ...packageMediaChoice(packageMediaRevision), title: '旅游配套图片', eligible: true, change: 'modified', status: '待批准' })
+    counts.modified++
+  }
   return { items, counts }
 }
-export async function makeFormalPublication({ authority, baseline, selection, approvedRemovalDigest, requestedBy, projectDocument }) {
+export async function makeFormalPublication({ authority, baseline, selection, approvedRemovalDigest, requestedBy, projectDocument, packageMediaRevision }) {
   if (!Array.isArray(selection) || selection.length > 2000 || !selection.length) throw new FormalError(400, 'FORMAL_SELECTION_REQUIRED')
   if (authority?.['database.json']?.projectRef !== FORMAL_PROJECT || baseline?.feeds?.['database.json']?.projectRef !== FORMAL_PROJECT ||
       authority['database.json'].locations.some(row => row.id >= 92000 && row.id <= 92999 || row.id >= 95000 && row.id <= 95099)) throw new FormalError(503, 'FORMAL_AUTHORITY_SCOPE_OR_FIXTURE_VIOLATION')
@@ -63,7 +68,18 @@ export async function makeFormalPublication({ authority, baseline, selection, ap
   }
   const seen = new Set()
   const approvals = []
+  let packageMediaSelected = false
   for (const item of selection) {
+    if (item?.kind === 'media') {
+      const choice = packageMediaChoice(packageMediaRevision)
+      if (!packageMediaRevision || packageMediaRevision === baseline.packageMediaRevision || item.key !== choice.key ||
+          item.version !== choice.version || item.action !== choice.action || packageMediaSelected) {
+        throw new FormalError(409, 'FORMAL_PACKAGE_MEDIA_SELECTION_STALE')
+      }
+      packageMediaSelected = true
+      approvals.push(choice)
+      continue
+    }
     if (!item || !Object.hasOwn(lists, item.kind) || typeof item.key !== 'string' ||
         !['publish', 'withdraw'].includes(item.action) || !Object.hasOwn(item, 'version')) throw new FormalError(400, 'FORMAL_SELECTION_INVALID')
     const key = item.kind + ':' + item.key
@@ -120,18 +136,23 @@ export async function makeFormalPublication({ authority, baseline, selection, ap
       (reference, name) => oldMedia.has('/media/static/' + name) ? '/media/static/' + name : reference)
     return JSON.parse(text)
   }
-  if (await formalDigest(publicView(feeds)) === await formalDigest(publicView(baseline.feeds))) throw new FormalError(409, 'FORMAL_NO_PUBLIC_CHANGES')
+  if (!packageMediaSelected && await formalDigest(publicView(feeds)) === await formalDigest(publicView(baseline.feeds))) throw new FormalError(409, 'FORMAL_NO_PUBLIC_CHANGES')
+  if (packageMediaRevision && packageMediaRevision !== baseline.packageMediaRevision && !packageMediaSelected) {
+    throw new FormalError(409, 'FORMAL_PACKAGE_MEDIA_SELECTION_REQUIRED')
+  }
   approvals.sort((a, b) => (a.kind + ':' + a.key).localeCompare(b.kind + ':' + b.key))
   const payload = { schemaVersion: 1, baselineRevision: baseline.revision,
-    authorityRevision: await formalDigest(authority), feeds, approvals, removed, media: [...names].sort() }
+    authorityRevision: await formalDigest(authority), feeds, approvals, removed, media: [...names].sort(),
+    ...(packageMediaRevision ? { packageMediaRevision } : {}) }
   const id = await formalDigest(payload)
   // Audit identity/time are private and deliberately excluded from dedup hash.
   return { id, payload, requestedBy, requestedAt: new Date().toISOString() }
 }
 
-export async function verifyFormalJob(job, authority, baselineRevision) {
+export async function verifyFormalJob(job, authority, baselineRevision, packageMediaRevision) {
   if (!/^[a-f0-9]{64}$/.test(job?.id || '') || await formalDigest(job.payload) !== job.id ||
-      job.payload.baselineRevision !== baselineRevision || await formalDigest(authority) !== job.payload.authorityRevision) {
+      job.payload.baselineRevision !== baselineRevision || job.payload.packageMediaRevision !== packageMediaRevision ||
+      await formalDigest(authority) !== job.payload.authorityRevision) {
     throw new FormalError(409, 'FORMAL_QUEUED_VERSION_CHANGED')
   }
 }

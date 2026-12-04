@@ -11,6 +11,7 @@ import { RECOVERY, RECOVERY_BASE, SOURCE, fingerprint } from './recovery-sources
 import { normalizeRecoveryCanonical } from './recovery-launch-policy.mjs'
 import { localizeLegacyFeedLinks } from './recovery-delivery-feeds.mjs'
 import { assertNoLegacyImageLiteral, readFinalMediaPlan, stageFinalMedia } from './recovery-media-staging.mjs'
+import { packageMediaRevision } from './recovery-media-release-gate.mjs'
 
 const finalMedia=process.env.JNQ_RECOVERY_FINAL_MEDIA==='1'
 const reuseMedia=process.env.JNQ_RECOVERY_REUSE_MEDIA==='1'
@@ -251,6 +252,6 @@ if(media){
 const manifest={mode:'full-public-static-recovery',sourceCommit:execFileSync('git',['rev-parse','HEAD'],{encoding:'utf8'}).trim(),capturedAt:sourceManifest.capturedAt,
   sourceFingerprint:fingerprint(sourceManifest.files),counts:sourceManifest.counts,routes:[...new Set([...routes,...englishPaths])].sort(),params,englishPaths,
   realtimeRevocation:false,formalMigration:'HOLD',admin:'PENDING',publication:'PENDING',
-  ...(media?{mediaInventorySha256:media.inventorySha256,mediaApprovalFingerprint:fingerprint(media.approval)}:{})}
+  ...(media?{mediaInventorySha256:media.inventorySha256,mediaApprovalFingerprint:fingerprint(media.approval),packageMediaRevision}:{})}
 await writeFile(path.join(RECOVERY,'manifest.json'),JSON.stringify(manifest,null,2))
 console.log(JSON.stringify({prepared:true,routes:manifest.routes.length,counts:manifest.counts}))

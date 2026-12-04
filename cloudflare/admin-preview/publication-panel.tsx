@@ -16,7 +16,7 @@ const stateLabel: Record<string, string> = {
   held: 'Production HOLD · 等待首次发布批准',
   unavailable: '发布状态暂不可读',
 }
-const kindLabel: Record<string, string> = { spot: 'Spot', note: 'Note', guide: 'Guide' }
+const kindLabel: Record<string, string> = { spot: 'Spot', note: 'Note', guide: 'Guide', media: '媒体' }
 const itemKey = (item: Selection) => item.kind + ':' + item.key
 
 async function load<T>(route: string, payload?: unknown): Promise<T> {

@@ -13,6 +13,7 @@ import { ACCOUNT, privateWranglerToken } from './candidate-cloudflare.mjs'
 import { getFormalKey } from './formal-read-source.mjs'
 import { formalPublisherTick } from './formal-publisher-core.mjs'
 import { buildFormalQueuedSite } from './formal-queued-build.mjs'
+import { prepareAcceptedPackagePreview, submitAcceptedPackagePreview, verifyAcceptedPackageMedia } from './formal-accepted-package-preview.mjs'
 import { buildLocationSlug } from '../../lib/location-routing.ts'
 import { readFormalFreeHeadroom } from './formal-publication-cost.mjs'
 import { requireSingleReleaseSettings, requireSingleJobApproval, restoreSingleReleaseHold } from '../../cloudflare/admin-preview/formal-single-release.mjs'
@@ -173,7 +174,12 @@ async function watch(workspace, root, settings, approvedRelease) {
     verifyAuthority,
     async build(job) {
       await checkCosts()
-      const baseline = (await live()).source
+      const current = await live()
+      const baseline = current.source
+      if (approvedRelease.acceptedPackagePreview) {
+        const inventory = current.routes?.length ? current : await queue.read('_publication/baseline-inventory/' + baseline.revision + '.json')
+        return prepareAcceptedPackagePreview({ job, live: current, inventory, approval: approvedRelease, cloud, workspace })
+      }
       const state = await jobState(queue, job)
       return buildFormalQueuedSite({ job, baseline, workspace, attempt: state.attempt || 1,
         async readMedia(id, name) {
@@ -208,7 +214,7 @@ async function watch(workspace, root, settings, approvedRelease) {
       assert.equal(project.canonical_deployment?.id, current.deploymentId || settings.expectedCurrentProductionId, 'FORMAL_PRODUCTION_CHANGED')
       assert.deepEqual([...project.domains].sort(), ['jnqjourney-static-recovery-candidate.pages.dev', 'www.jnqjourney.com', 'jnqjourney.com'].sort())
       for (const cfg of Object.values(project.deployment_configs)) for (const type of ['env_vars','r2_buckets','kv_namespaces','d1_databases','services','durable_object_namespaces']) assert.equal(Object.keys(cfg[type] || {}).length, 0)
-      const commit = sha(job.id + ':' + attempt).slice(0, 40)
+      const commit = approvedRelease.acceptedPackagePreview?.gitCommit ?? sha(job.id + ':' + attempt).slice(0, 40)
       return { ...job, attempt, built, branch: project.production_branch, commit, submittedAt: new Date().toISOString(), beforeConfig: configDigest(project) }
     },
     savePending: record => writeFile(pendingFile, JSON.stringify(record), { flag: 'wx' }),
@@ -217,6 +223,9 @@ async function watch(workspace, root, settings, approvedRelease) {
       const project = await cloud('')
       assert.equal(project.canonical_deployment?.id, approvedRelease.expectedProductionId, 'FORMAL_APPROVED_PRODUCTION_CHANGED')
       assert.equal(configDigest(project), record.beforeConfig, 'FORMAL_PAGES_CONFIGURATION_CHANGED')
+      if (approvedRelease.acceptedPackagePreview) {
+        return submitAcceptedPackagePreview({ record, settings, token: cloudToken, account: ACCOUNT, cloudBase, run })
+      }
       await writeFile(path.join(root, 'wrangler.jsonc'), JSON.stringify({ name: 'jnqjourney-static-recovery-candidate', pages_build_output_dir: record.built.output }))
       // Wrangler reuses content-addressed assets in this same Pages project.
       await run(process.execPath, [settings.wranglerCli, 'pages', 'deploy', record.built.output, '--project-name',
@@ -259,12 +268,14 @@ async function watch(workspace, root, settings, approvedRelease) {
         await get('https://www.jnqjourney.com', route, 404)
       }
       for (const selected of record.payload.approvals.filter(item => item.action === 'publish')) {
+        if (selected.kind === 'media') continue
         let route = selected.kind === 'spot' ? '/spot/' + buildLocationSlug(record.payload.feeds['database.json'].locations.find(row => String(row.id) === selected.key).name, selected.key) :
           (selected.kind === 'note' ? '/notes/' : '/guide/') + selected.key
         for (let depth = 0; depth < 10; depth++) { const redirect = record.built.redirects.find(item => item.from === route); if (!redirect) break; route = redirect.to }
         await get(fixed.origin, route)
       }
       for (const name of record.payload.media) assert.equal(sha(await get(fixed.origin, '/media/static/' + name)), name.split('.')[0])
+      if (approvedRelease.acceptedPackagePreview) await verifyAcceptedPackageMedia(get)
     },
     async alreadyCommitted(record, deployment) { const current = await live(); return current?.id === record.id && current.deploymentId === deployment.id },
     async commit(record, deployment) {

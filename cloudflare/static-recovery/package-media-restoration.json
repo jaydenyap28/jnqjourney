@@ -1,0 +1,421 @@
+{
+  "inventorySha256": "9edfc23dad17030e63a0057deff49878faf88fc6ecfa177c9e0c267cab970b4d",
+  "decisions": [
+    {
+      "identitySha256": "0153440699034480e3a60d9fc298315f036d8faf3e7bb609237d7a0fc412707c",
+      "source": "https://pub-8ecf7356fcc84618a26557ed36fc53a1.r2.dev/locations/china/hainan/hainan-4d3n-sea-land-air/brochure/2026-10-06/ccf0a33f-7ab0-4afc-903c-6580dd6fb543-chatgpt-image-oct-6-2026-06_03_39-pm-1.webp",
+      "contentOwners": [
+        "package-option:13"
+      ],
+      "disposition": "static-copy",
+      "approvedBytesSha256": "5d97a22805ac8fec5ac594a8abc8a18c2f3da100e28a71c39d148ca70ebe5f95",
+      "bytes": 1095352,
+      "path": "/media/static/5d97a22805ac8fec5ac594a8abc8a18c2f3da100e28a71c39d148ca70ebe5f95.webp",
+      "approvedBy": "JnQ Journey original-media restoration",
+      "rightsEvidence": "Supabase captions credit the existing JnQ Journey redesign; the original brochure carries the matching JnQ Journey and jnqjourney.com footer."
+    },
+    {
+      "identitySha256": "b8ccd669a04451d4f61dcd828f6345785f44bd2c056166bd4693ffade468ef31",
+      "source": "https://pub-8ecf7356fcc84618a26557ed36fc53a1.r2.dev/locations/china/hainan/hainan-4d3n-sea-land-air/gallery/2026-10-06/8e1cbfa7-ed63-49fe-bf1e-337aebec3439-10-6-27.webp",
+      "contentOwners": [
+        "package-option:13"
+      ],
+      "disposition": "static-copy",
+      "approvedBytesSha256": "8a8276fb61ee3be009e01f28248d79e169db43edabe4bf2c23f776567c452c1d",
+      "bytes": 2648184,
+      "path": "/media/static/8a8276fb61ee3be009e01f28248d79e169db43edabe4bf2c23f776567c452c1d.webp",
+      "approvedBy": "JnQ Journey original-media restoration",
+      "rightsEvidence": "Live and backed-up Supabase gallery entries credit JnQ Journey as the photographer."
+    },
+    {
+      "identitySha256": "b6797d5629e85b6693a536b8783be51547674e2bce8a8412bab487602788e1c1",
+      "source": "https://pub-8ecf7356fcc84618a26557ed36fc53a1.r2.dev/locations/china/hainan/hainan-4d3n-sea-land-air/gallery/2026-10-06/ac1bfdb2-1e46-435e-add0-40bb607d198a-10-6-17.webp",
+      "contentOwners": [
+        "package-option:13"
+      ],
+      "disposition": "static-copy",
+      "approvedBytesSha256": "87753cf180d5a3f0aa16370fb4e07f3406c38199454b5ba0536401ae52f1fc74",
+      "bytes": 2995152,
+      "path": "/media/static/87753cf180d5a3f0aa16370fb4e07f3406c38199454b5ba0536401ae52f1fc74.webp",
+      "approvedBy": "JnQ Journey original-media restoration",
+      "rightsEvidence": "Live and backed-up Supabase gallery entries credit JnQ Journey as the photographer."
+    },
+    {
+      "identitySha256": "3aa4f43a6205cfd239b45ad69471f4d12fd36d8fe46e92c8eadaa0ba5134dd50",
+      "source": "https://pub-8ecf7356fcc84618a26557ed36fc53a1.r2.dev/locations/china/hainan/hainan-4d3n-sea-land-air/gallery/2026-10-06/c99e30a8-a51f-4245-92a1-8d469147f036-chatgpt-image-oct-6-2026-01_43_57-pm.webp",
+      "contentOwners": [
+        "package-option:13"
+      ],
+      "disposition": "static-copy",
+      "approvedBytesSha256": "ed0e98411af7e1a97c01e472a85bcea975e27089b4018d850d9d59986fe9533e",
+      "bytes": 2098306,
+      "path": "/media/static/ed0e98411af7e1a97c01e472a85bcea975e27089b4018d850d9d59986fe9533e.webp",
+      "approvedBy": "JnQ Journey original-media restoration",
+      "rightsEvidence": "Existing JnQ Journey editorial artwork. The exact source matches the saved package cover and the site’s branded destination artwork series."
+    },
+    {
+      "identitySha256": "cb5b6ddbd7c9bf81d2de3525b471f86a25477aae4927d4bb4af6f77b1640ff72",
+      "source": "https://pub-8ecf7356fcc84618a26557ed36fc53a1.r2.dev/locations/china/hainan/hainan-4d3n-sea-land-air/gallery/2026-10-06/c9a84e6d-ac9c-4022-9811-2899a68d2128-img_6202.webp",
+      "contentOwners": [
+        "package-option:13"
+      ],
+      "disposition": "static-copy",
+      "approvedBytesSha256": "b1ba2ed389f5816a2467f7071526054d72cf5e7805143c5c3802bf41f2dd5a35",
+      "bytes": 2945770,
+      "path": "/media/static/b1ba2ed389f5816a2467f7071526054d72cf5e7805143c5c3802bf41f2dd5a35.webp",
+      "approvedBy": "JnQ Journey original-media restoration",
+      "rightsEvidence": "Live and backed-up Supabase gallery entries credit JnQ Journey as the photographer."
+    },
+    {
+      "identitySha256": "d1dc5ce3e6dcb5cb9e078bfecbbeae935cbed9f3170b819741525edfd33a7fba",
+      "source": "https://pub-8ecf7356fcc84618a26557ed36fc53a1.r2.dev/locations/china/hainan/hainan-4d3n-sea-land-air/gallery/2026-10-06/fd64173e-f767-47e7-87e9-580f4ddf6ad7-img_e5570.webp",
+      "contentOwners": [
+        "package-option:13"
+      ],
+      "disposition": "static-copy",
+      "approvedBytesSha256": "9f67842c895439d1e6f658f2790a62518dc156070c0837c2b00f449c70e80304",
+      "bytes": 1841990,
+      "path": "/media/static/9f67842c895439d1e6f658f2790a62518dc156070c0837c2b00f449c70e80304.webp",
+      "approvedBy": "JnQ Journey original-media restoration",
+      "rightsEvidence": "Live and backed-up Supabase gallery entries credit JnQ Journey as the photographer."
+    },
+    {
+      "identitySha256": "9562cf41553999a5ff88cfe4dfd8a1288f2cc6782fa43631c6280b1fd93dddfb",
+      "source": "https://pub-8ecf7356fcc84618a26557ed36fc53a1.r2.dev/locations/china/hainan/hainan-5d4n-sea-land-air/brochure/2026-10-06/2decffbd-68b9-4c80-af4e-ae1df36bce02-chatgpt-image-oct-6-2026-06_03_40-pm-2.webp",
+      "contentOwners": [
+        "package-option:14"
+      ],
+      "disposition": "static-copy",
+      "approvedBytesSha256": "7fd96b7c25f8ea6248b746e46e0f3730e5991bc2604afdee0c449b7c05441bf9",
+      "bytes": 1121396,
+      "path": "/media/static/7fd96b7c25f8ea6248b746e46e0f3730e5991bc2604afdee0c449b7c05441bf9.webp",
+      "approvedBy": "JnQ Journey original-media restoration",
+      "rightsEvidence": "Supabase captions credit the existing JnQ Journey redesign; the original brochure carries the matching JnQ Journey and jnqjourney.com footer."
+    },
+    {
+      "identitySha256": "fe7e3d5bdea2eb98395d790ae93501fa81c987a183934cd077a920d9d16bd9ea",
+      "source": "https://pub-8ecf7356fcc84618a26557ed36fc53a1.r2.dev/locations/china/hainan/hainan-5d4n-sea-land-air/gallery/2026-10-06/1296ba20-dffa-4b32-8f9e-b2517512fd03-img_5928.webp",
+      "contentOwners": [
+        "package-option:14"
+      ],
+      "disposition": "static-copy",
+      "approvedBytesSha256": "beb23d6adacac21cb29f9cb7a27af032bc85fcb3157cfe7fa246dbc0bda98c4b",
+      "bytes": 958954,
+      "path": "/media/static/beb23d6adacac21cb29f9cb7a27af032bc85fcb3157cfe7fa246dbc0bda98c4b.webp",
+      "approvedBy": "JnQ Journey owner",
+      "rightsEvidence": "The owner confirmed this exact existing package artwork for continued same-site use."
+    },
+    {
+      "identitySha256": "9725ae7f25de639f98ceb32667c755c6794fffcccef74c963b7feaff3509923d",
+      "source": "https://pub-8ecf7356fcc84618a26557ed36fc53a1.r2.dev/locations/china/hainan/hainan-5d4n-sea-land-air/gallery/2026-10-06/1dd1a71c-e530-407c-8b7b-c8072b865ba2-chatgpt-image-oct-6-2026-03_39_45-pm.webp",
+      "contentOwners": [
+        "package-option:14"
+      ],
+      "disposition": "static-copy",
+      "approvedBytesSha256": "a44e54971719a0c4fecad31804ed1067e20356ba733d133285f23359eb549558",
+      "bytes": 2202234,
+      "path": "/media/static/a44e54971719a0c4fecad31804ed1067e20356ba733d133285f23359eb549558.webp",
+      "approvedBy": "JnQ Journey original-media restoration",
+      "rightsEvidence": "Existing JnQ Journey editorial artwork. The exact source matches the saved package cover and the site’s branded destination artwork series."
+    },
+    {
+      "identitySha256": "0b4c580c0e9b7fbdc89fe2bc2acabf434fe81eb8d2be3d9f90a790ac529e0fbf",
+      "source": "https://pub-8ecf7356fcc84618a26557ed36fc53a1.r2.dev/locations/china/hainan/hainan-5d4n-sea-land-air/gallery/2026-10-06/1e484a73-defc-4a56-bad3-8e05908f3473-img_6117.webp",
+      "contentOwners": [
+        "package-option:14"
+      ],
+      "disposition": "static-copy",
+      "approvedBytesSha256": "d7fbb2db6babd2045e193c6357ffb93579d09d67f33714ec9578e3752184dd1f",
+      "bytes": 2834222,
+      "path": "/media/static/d7fbb2db6babd2045e193c6357ffb93579d09d67f33714ec9578e3752184dd1f.webp",
+      "approvedBy": "JnQ Journey original-media restoration",
+      "rightsEvidence": "This composition and original camera filename match the site-owned, previously approved 槟榔谷 photo on Spot 471. The package keeps its original crop and encoding."
+    },
+    {
+      "identitySha256": "8794a627c4f216a8cc23dab99ea0ad6dac4d57ef9c536b0f2c1850ebe9f552a5",
+      "source": "https://pub-8ecf7356fcc84618a26557ed36fc53a1.r2.dev/locations/china/hainan/hainan-5d4n-sea-land-air/gallery/2026-10-06/9cbab537-658f-479f-a68d-ccd51c0b0c5a-img_5750.webp",
+      "contentOwners": [
+        "package-option:14"
+      ],
+      "disposition": "static-copy",
+      "approvedBytesSha256": "9c4aaadf6bab476cc1aff1acdd9e20e15d954acd68097e9e351cc691220005be",
+      "bytes": 584038,
+      "path": "/media/static/9c4aaadf6bab476cc1aff1acdd9e20e15d954acd68097e9e351cc691220005be.webp",
+      "approvedBy": "JnQ Journey owner",
+      "rightsEvidence": "The owner confirmed this exact existing package artwork for continued same-site use."
+    },
+    {
+      "identitySha256": "ca095d7e2bd80a116906eccbc6769c54278608405d0712d80f48acacd2753ac4",
+      "source": "https://pub-8ecf7356fcc84618a26557ed36fc53a1.r2.dev/locations/china/hainan/hainan-5d4n-sea-land-air/gallery/2026-10-06/ba3daba8-38a4-4363-88aa-c6efddca5204-img_5711.webp",
+      "contentOwners": [
+        "package-option:14"
+      ],
+      "disposition": "static-copy",
+      "approvedBytesSha256": "17eefe31e9647a67795570d79dc65ba8189d880789ab20d97398f7ff462a7b47",
+      "bytes": 3056374,
+      "path": "/media/static/17eefe31e9647a67795570d79dc65ba8189d880789ab20d97398f7ff462a7b47.webp",
+      "approvedBy": "JnQ Journey owner",
+      "rightsEvidence": "The owner confirmed this exact existing package artwork for continued same-site use."
+    },
+    {
+      "identitySha256": "cb882d47bcc4d5cc33cde4cb4f0589e33fba0153de53d2b8b08207f11d290f0a",
+      "source": "https://pub-8ecf7356fcc84618a26557ed36fc53a1.r2.dev/locations/china/hainan/hainan-5d4n-sea-land-air/gallery/2026-10-06/d3bad346-e3c8-4406-aa4a-9d4b2fb884f9-retouch_2025110318395055.webp",
+      "contentOwners": [
+        "package-option:14"
+      ],
+      "disposition": "static-copy",
+      "approvedBytesSha256": "f6d8dcdbe2414ad36bcf38ea163166391bd75c6ac62cc447e6c8b5a9b011ba29",
+      "bytes": 1924602,
+      "path": "/media/static/f6d8dcdbe2414ad36bcf38ea163166391bd75c6ac62cc447e6c8b5a9b011ba29.webp",
+      "approvedBy": "JnQ Journey owner",
+      "rightsEvidence": "The owner confirmed this exact existing package artwork for continued same-site use."
+    },
+    {
+      "identitySha256": "812f45ec8b71b343a888660e214c8b99380f366d0dd5896973abc2c1ebf99473",
+      "source": "https://pub-8ecf7356fcc84618a26557ed36fc53a1.r2.dev/locations/china/hainan/hainan/cover/2026-10-06/ea9f8f52-9cb9-4a04-860d-fbc46564b035-hainan-sunset-coastal-escape.webp",
+      "contentOwners": [
+        "package:9"
+      ],
+      "disposition": "static-copy",
+      "approvedBytesSha256": "57d7742277a306464d1d8bc9358a95fe8c0f102ef2476126af1cbac8d43c7c47",
+      "bytes": 389018,
+      "path": "/media/static/57d7742277a306464d1d8bc9358a95fe8c0f102ef2476126af1cbac8d43c7c47.webp",
+      "approvedBy": "JnQ Journey original-media restoration",
+      "rightsEvidence": "Existing JnQ Journey editorial artwork. The exact source matches the saved package cover and the site’s branded destination artwork series."
+    },
+    {
+      "identitySha256": "62166c4a3ff647e25299178fed95e40efc5d010485ec7ea949c0cc3089e783d7",
+      "source": "https://pub-8ecf7356fcc84618a26557ed36fc53a1.r2.dev/locations/indonesia/batam/batam-3d2n-amazing-promo-499/brochure/2026-10-03/76bd3541-6c96-4214-bef1-c2572c42f2d4-3d2n.webp",
+      "contentOwners": [
+        "package-option:4"
+      ],
+      "disposition": "static-copy",
+      "approvedBytesSha256": "d455a3e0400b0a1e2b5cf09205f9e6836d9aa68a5eb657629ee030853ae41b29",
+      "bytes": 1177858,
+      "path": "/media/static/d455a3e0400b0a1e2b5cf09205f9e6836d9aa68a5eb657629ee030853ae41b29.webp",
+      "approvedBy": "JnQ Journey original-media restoration",
+      "rightsEvidence": "Supabase credits the existing JnQ Journey redesign of user-provided reference material; original artwork carries the Jayden & Qing and jnqjourney.com footer."
+    },
+    {
+      "identitySha256": "fca178bc1124fdad4c0a7c14f8d9207d6ada7c5a7a3cd56da4560a5cf1c8e9de",
+      "source": "https://pub-8ecf7356fcc84618a26557ed36fc53a1.r2.dev/locations/indonesia/batam/batam-3d2n-amazing-promo-499/gallery/2026-10-04/65062bc3-c17a-4cf7-9402-df798099503d-sunset-bridge-over-tropical-paradise.png",
+      "contentOwners": [
+        "package-option:4"
+      ],
+      "disposition": "static-copy",
+      "approvedBytesSha256": "df5c39971ddf8feac2e40ce621e1072ac76b27088a3a581420c9b2206ca138ed",
+      "bytes": 2578858,
+      "path": "/media/static/df5c39971ddf8feac2e40ce621e1072ac76b27088a3a581420c9b2206ca138ed.png",
+      "approvedBy": "JnQ Journey owner",
+      "rightsEvidence": "The owner confirmed this exact existing package artwork for continued same-site use."
+    },
+    {
+      "identitySha256": "225039aa8d737d7f087f67c847b6f19cbba59aaab23f05fbdb3c2705f020c77f",
+      "source": "https://pub-8ecf7356fcc84618a26557ed36fc53a1.r2.dev/locations/indonesia/batam/batam-3d2n-economy-island/brochure/2026-10-03/990a601a-f792-4979-9767-081ec4a5d396-3d2n-economy.webp",
+      "contentOwners": [
+        "package-option:6"
+      ],
+      "disposition": "static-copy",
+      "approvedBytesSha256": "7ea09ff635525fdb037ae27c8c969f88d9b28a5711a14c437c3c3530d9806689",
+      "bytes": 1175754,
+      "path": "/media/static/7ea09ff635525fdb037ae27c8c969f88d9b28a5711a14c437c3c3530d9806689.webp",
+      "approvedBy": "JnQ Journey original-media restoration",
+      "rightsEvidence": "Supabase credits the existing JnQ Journey redesign of user-provided reference material; original artwork carries the Jayden & Qing and jnqjourney.com footer."
+    },
+    {
+      "identitySha256": "ec2f67e5c50ad88c50fe95dc2e6fb815c91d752c94e3f8f06780bb8615c89731",
+      "source": "https://pub-8ecf7356fcc84618a26557ed36fc53a1.r2.dev/locations/indonesia/batam/batam-3d2n-economy-island/gallery/2026-10-04/185340eb-7913-4cf2-b7cc-c1e17ded0d3b-golden-sunset-at-the-tropical-infinity-pool.webp",
+      "contentOwners": [
+        "package-option:6"
+      ],
+      "disposition": "static-copy",
+      "approvedBytesSha256": "acdb4fc7abf0893233d3d0a321c6f82e23390855ca366edb00488e06b7e2664d",
+      "bytes": 2050266,
+      "path": "/media/static/acdb4fc7abf0893233d3d0a321c6f82e23390855ca366edb00488e06b7e2664d.webp",
+      "approvedBy": "JnQ Journey owner",
+      "rightsEvidence": "The owner confirmed this exact existing package artwork for continued same-site use."
+    },
+    {
+      "identitySha256": "a4f62e50a16ca8bdfaf212f4368272f671e1c67260193b05a3fcfa40749ff993",
+      "source": "https://pub-8ecf7356fcc84618a26557ed36fc53a1.r2.dev/locations/indonesia/batam/batam-3d2n-goa-cave/brochure/2026-10-05/ec1ce97d-c7cc-4486-accf-1ca2bf2e2b53-3d2n-goa-cave.webp",
+      "contentOwners": [
+        "package-option:7"
+      ],
+      "disposition": "static-copy",
+      "approvedBytesSha256": "72d48e9918d5fb5e2282014a0936916eb85d17c41232760228c7052c1e5bd19f",
+      "bytes": 966250,
+      "path": "/media/static/72d48e9918d5fb5e2282014a0936916eb85d17c41232760228c7052c1e5bd19f.webp",
+      "approvedBy": "JnQ Journey original-media restoration",
+      "rightsEvidence": "Supabase credits the existing JnQ Journey redesign of user-provided reference material; original artwork carries the Jayden & Qing and jnqjourney.com footer."
+    },
+    {
+      "identitySha256": "8edca37c5b580b7c489de79724dbb69cb2bed4cd22ee7dd1c70ae0927a1a161b",
+      "source": "https://pub-8ecf7356fcc84618a26557ed36fc53a1.r2.dev/locations/indonesia/batam/batam-3d2n-goa-cave/gallery/2026-10-04/d56c08d5-81b8-48b0-8bbe-4616255d98bf-emerald-cave-lagoon-boat-journey.webp",
+      "contentOwners": [
+        "package-option:7"
+      ],
+      "disposition": "static-copy",
+      "approvedBytesSha256": "e73b409c5fe4e5fee9b6d7f650e6fce524835c5b164f7d10f81c83560555ebe2",
+      "bytes": 2395558,
+      "path": "/media/static/e73b409c5fe4e5fee9b6d7f650e6fce524835c5b164f7d10f81c83560555ebe2.webp",
+      "approvedBy": "JnQ Journey owner",
+      "rightsEvidence": "The owner confirmed this exact existing package artwork for continued same-site use."
+    },
+    {
+      "identitySha256": "34ae7039f0d8c669901ff998d52fa2164c3585f6a2c7acfe9198dbd644dae478",
+      "source": "https://pub-8ecf7356fcc84618a26557ed36fc53a1.r2.dev/locations/indonesia/batam/batam-3d2n-ibis-relax-666/gallery/2026-10-04/129dfbb2-c964-48e9-a4d0-d202e82156c3-sunset-spa-retreat-by-the-water.webp",
+      "contentOwners": [
+        "package-option:8"
+      ],
+      "disposition": "static-copy",
+      "approvedBytesSha256": "fe67f63ceff1b81faa84f58e587316f696a7f53b39937d7f0c76515bd6ea308f",
+      "bytes": 1562114,
+      "path": "/media/static/fe67f63ceff1b81faa84f58e587316f696a7f53b39937d7f0c76515bd6ea308f.webp",
+      "approvedBy": "JnQ Journey owner",
+      "rightsEvidence": "The owner confirmed this exact existing package artwork for continued same-site use."
+    },
+    {
+      "identitySha256": "58b4d1b52aba58add44271803307df60a6d0405cc2c20b0e53df7cbda581f360",
+      "source": "https://pub-8ecf7356fcc84618a26557ed36fc53a1.r2.dev/locations/indonesia/batam/batam-3d2n-lobster-lunch/brochure/2026-10-03/462f4df8-bb38-4618-a5ed-5f0d659c1a5e-3d2n.webp",
+      "contentOwners": [
+        "package-option:9"
+      ],
+      "disposition": "static-copy",
+      "approvedBytesSha256": "095aff2a38a4a9aff674555616ccaec96ad7424b4cf0f95e2d8defa0bc5c97a3",
+      "bytes": 1145622,
+      "path": "/media/static/095aff2a38a4a9aff674555616ccaec96ad7424b4cf0f95e2d8defa0bc5c97a3.webp",
+      "approvedBy": "JnQ Journey original-media restoration",
+      "rightsEvidence": "Supabase credits the existing JnQ Journey redesign of user-provided reference material; original artwork carries the Jayden & Qing and jnqjourney.com footer."
+    },
+    {
+      "identitySha256": "eaffb241dec1005040c587ae58a62627877dd2b853392d0dbeb0d837c660ec71",
+      "source": "https://pub-8ecf7356fcc84618a26557ed36fc53a1.r2.dev/locations/indonesia/batam/batam-3d2n-lobster-lunch/gallery/2026-10-04/e652ac7f-6b74-4c7c-8be3-870d38237738-lobster-feast-by-the-sunset-sea.webp",
+      "contentOwners": [
+        "package-option:9"
+      ],
+      "disposition": "static-copy",
+      "approvedBytesSha256": "8a2d1e9aed3a9bfc689391d875ae12f79475d4f400ef16f8dee57e00217c8b9c",
+      "bytes": 1907606,
+      "path": "/media/static/8a2d1e9aed3a9bfc689391d875ae12f79475d4f400ef16f8dee57e00217c8b9c.webp",
+      "approvedBy": "JnQ Journey owner",
+      "rightsEvidence": "The owner confirmed this exact existing package artwork for continued same-site use."
+    },
+    {
+      "identitySha256": "35a41aff2f981c9f2ebd4515a666474627c6331f18562a4f286d4f048f68c5d6",
+      "source": "https://pub-8ecf7356fcc84618a26557ed36fc53a1.r2.dev/locations/indonesia/batam/batam-3d2n-new-version-599/brochure/2026-10-03/5adab48a-7df7-451b-91f9-82dd4ddbbde2-3d2n.webp",
+      "contentOwners": [
+        "package-option:5"
+      ],
+      "disposition": "static-copy",
+      "approvedBytesSha256": "6af2d83b0fa7f978fb3c08a1da2feddcd2ba8c636569fc629217d5ad023454ba",
+      "bytes": 1260840,
+      "path": "/media/static/6af2d83b0fa7f978fb3c08a1da2feddcd2ba8c636569fc629217d5ad023454ba.webp",
+      "approvedBy": "JnQ Journey original-media restoration",
+      "rightsEvidence": "Supabase credits the existing JnQ Journey redesign of user-provided reference material; original artwork carries the Jayden & Qing and jnqjourney.com footer."
+    },
+    {
+      "identitySha256": "331d94144c069214bd46cc25711429878a4ab5ea39c8b873f31522a102ec44fe",
+      "source": "https://pub-8ecf7356fcc84618a26557ed36fc53a1.r2.dev/locations/indonesia/batam/batam-3d2n-new-version-599/gallery/2026-10-04/5fe6ebfa-d420-44bf-ab33-676152cd9116-golden-hour-tropical-spa-retreat.webp",
+      "contentOwners": [
+        "package-option:5"
+      ],
+      "disposition": "static-copy",
+      "approvedBytesSha256": "98ff7b4ca1a5f3937c69aae4bd7ff15af2c7ed9533789642c84ce0ebe52b1677",
+      "bytes": 1836304,
+      "path": "/media/static/98ff7b4ca1a5f3937c69aae4bd7ff15af2c7ed9533789642c84ce0ebe52b1677.webp",
+      "approvedBy": "JnQ Journey owner",
+      "rightsEvidence": "The owner confirmed this exact existing package artwork for continued same-site use."
+    },
+    {
+      "identitySha256": "bdba7073ea5d6b20137c0bc26708c05cfcb3dc506d857e7a14cb17c0d8685219",
+      "source": "https://pub-8ecf7356fcc84618a26557ed36fc53a1.r2.dev/locations/indonesia/batam/batam-3d2n-pirate-afternoon-tea/brochure/2026-10-03/50cb1c39-de5f-45c7-9a68-668642b432ce-3d2n.webp",
+      "contentOwners": [
+        "package-option:10"
+      ],
+      "disposition": "static-copy",
+      "approvedBytesSha256": "e8d2edfa910dc7b50fd1a00d37462fbffa90c858a5a339443868926fc257afb0",
+      "bytes": 1200706,
+      "path": "/media/static/e8d2edfa910dc7b50fd1a00d37462fbffa90c858a5a339443868926fc257afb0.webp",
+      "approvedBy": "JnQ Journey original-media restoration",
+      "rightsEvidence": "Supabase credits the existing JnQ Journey redesign of user-provided reference material; original artwork carries the Jayden & Qing and jnqjourney.com footer."
+    },
+    {
+      "identitySha256": "c34c0dadcc57473ef0743b6a78de71128fde8e83dc5fa2b3416a1e0c1a606452",
+      "source": "https://pub-8ecf7356fcc84618a26557ed36fc53a1.r2.dev/locations/indonesia/batam/batam-3d2n-pirate-afternoon-tea/gallery/2026-10-04/9b73b4b7-8f47-4b11-8cf4-9f6cea2865e9-golden-hour-pirate-yacht-tea-cruise.webp",
+      "contentOwners": [
+        "package-option:10"
+      ],
+      "disposition": "static-copy",
+      "approvedBytesSha256": "b0ffd7186ba3afc21cfe50141d42efea16eef0642345123411abd97c20146552",
+      "bytes": 2170666,
+      "path": "/media/static/b0ffd7186ba3afc21cfe50141d42efea16eef0642345123411abd97c20146552.webp",
+      "approvedBy": "JnQ Journey owner",
+      "rightsEvidence": "The owner confirmed this exact existing package artwork for continued same-site use."
+    },
+    {
+      "identitySha256": "40d4031dfe06b53fd5a4e1e5d0711888f8e91894886338d4a51f3bb8c49be5f1",
+      "source": "https://pub-8ecf7356fcc84618a26557ed36fc53a1.r2.dev/locations/indonesia/batam/batam-3d2n/cover/2026-10-06/6f02aa13-c315-4b08-8f76-822069b12398-chatgpt-image-oct-6-2026-06_11_21-pm-1.webp",
+      "contentOwners": [
+        "package:1"
+      ],
+      "disposition": "static-copy",
+      "approvedBytesSha256": "8118f7dc868b070a04cc1f6233e966ed8702d7967e65af40b8eccefedf5f3be3",
+      "bytes": 2235442,
+      "path": "/media/static/8118f7dc868b070a04cc1f6233e966ed8702d7967e65af40b8eccefedf5f3be3.webp",
+      "approvedBy": "JnQ Journey original-media restoration",
+      "rightsEvidence": "Existing JnQ Journey editorial artwork. The exact source matches the saved package cover and the site’s branded destination artwork series."
+    },
+    {
+      "identitySha256": "b3bb6194caad12bdabf5d7b2e5ee50811faaf971fdc51f6282829607ecc8de02",
+      "source": "https://pub-8ecf7356fcc84618a26557ed36fc53a1.r2.dev/locations/malaysia/pulau-tioman/tioman-3d2n/cover/2026-10-06/57a5ec0e-65b8-4eb3-b43a-648a51ed7029-chatgpt-image-oct-6-2026-06_11_22-pm-2.webp",
+      "contentOwners": [
+        "package:5"
+      ],
+      "disposition": "static-copy",
+      "approvedBytesSha256": "efe8ab5418b5adf81e647506cdeca2dd04fcb353552ddb1e8d358c0e3c284d52",
+      "bytes": 2306522,
+      "path": "/media/static/efe8ab5418b5adf81e647506cdeca2dd04fcb353552ddb1e8d358c0e3c284d52.webp",
+      "approvedBy": "JnQ Journey original-media restoration",
+      "rightsEvidence": "Existing JnQ Journey editorial artwork. The exact source matches the saved package cover and the site’s branded destination artwork series."
+    },
+    {
+      "identitySha256": "f99f04deb856ce85a4c6f91597755d86eb2d06382e974e43dd3d817f652cb4d6",
+      "source": "https://pub-8ecf7356fcc84618a26557ed36fc53a1.r2.dev/packages/malaysia/pulau-tioman/tioman-aman-resort-3d2n/gallery/2026-07-21/b4e74ecd-3801-4c3a-abe4-a441f73081b2-pulau-tioman---aman.png",
+      "contentOwners": [
+        "package-option:3"
+      ],
+      "disposition": "static-copy",
+      "approvedBytesSha256": "3ecf3662dbfe1b8041eb73386fc72a9388908ba64fd0984ff48a18afd5d94959",
+      "bytes": 2483035,
+      "path": "/media/static/3ecf3662dbfe1b8041eb73386fc72a9388908ba64fd0984ff48a18afd5d94959.png",
+      "approvedBy": "JnQ Journey original-media restoration",
+      "rightsEvidence": "Owner-supplied original PNG, independently matched by private R2 MD5. The repository records the original file uploaded for this resort, and the poster carries the Jayden & Qing byline."
+    },
+    {
+      "identitySha256": "158b02b99e9938d7f62c27ab412f767e45edbe126e6b7eefeb3be04b4ff4621a",
+      "source": "https://pub-8ecf7356fcc84618a26557ed36fc53a1.r2.dev/packages/malaysia/pulau-tioman/tioman-barat-resort-3d2n/gallery/2026-07-21/83cee8db-32e9-4cd1-b79c-4b252ee15b06-pulau-tioman---the-barat.png",
+      "contentOwners": [
+        "package-option:2"
+      ],
+      "disposition": "static-copy",
+      "approvedBytesSha256": "6a1a78aabd6200aaeec41465828e3bc8f08c4e453b15e10449fce0cc52d2e928",
+      "bytes": 2580230,
+      "path": "/media/static/6a1a78aabd6200aaeec41465828e3bc8f08c4e453b15e10449fce0cc52d2e928.png",
+      "approvedBy": "JnQ Journey original-media restoration",
+      "rightsEvidence": "Owner-supplied original PNG, independently matched by private R2 MD5. The repository records the original file uploaded for this resort, and the poster carries the Jayden & Qing byline."
+    },
+    {
+      "identitySha256": "a069e49f68806beed9bbf51e6f90bd3271d99a602d687b51b237180693564ed2",
+      "source": "https://pub-8ecf7356fcc84618a26557ed36fc53a1.r2.dev/packages/malaysia/pulau-tioman/tioman-paya-beach-resort-3d2n/gallery/2026-07-21/1ad603b1-9543-4f1a-85a0-f006c4771abe-pulau-tioman---paya-resort.png",
+      "contentOwners": [
+        "package-option:1"
+      ],
+      "disposition": "static-copy",
+      "approvedBytesSha256": "305668e02dc6d2f7c5943cd24e62025f70e8816f8c3979b58ec18937af964446",
+      "bytes": 2511820,
+      "path": "/media/static/305668e02dc6d2f7c5943cd24e62025f70e8816f8c3979b58ec18937af964446.png",
+      "approvedBy": "JnQ Journey original-media restoration",
+      "rightsEvidence": "Owner-supplied original PNG, independently matched by private R2 MD5. The repository records the original file uploaded for this resort, and the poster carries the Jayden & Qing byline."
+    }
+  ]
+}

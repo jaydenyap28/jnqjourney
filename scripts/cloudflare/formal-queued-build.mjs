@@ -7,11 +7,14 @@ import { fingerprint, recoveryContentRevision } from './recovery-sources.mjs'
 import { rewriteApprovedAdditionValues } from './full-release-media.mjs'
 import { staticRecoveryIndexingPolicy } from './recovery-launch-policy.mjs'
 import { formalDigest } from '../../cloudflare/admin-preview/formal-publication.mjs'
+import packageMedia from '../../cloudflare/static-recovery/package-media-restoration.json' with { type: 'json' }
 
 const sha = bytes => createHash('sha256').update(bytes).digest('hex')
 export async function buildFormalQueuedSite({ job, baseline, workspace, attempt, readMedia, build = buildFullStaticPackage }) {
   assert.equal(await formalDigest(job.payload), job.id, 'FORMAL_JOB_HASH_MISMATCH')
   assert.equal(job.payload.baselineRevision, baseline.revision, 'FORMAL_BASELINE_CHANGED')
+  const packageMediaRevision = await formalDigest(packageMedia)
+  assert.equal(job.payload.packageMediaRevision, packageMediaRevision, 'FORMAL_PACKAGE_MEDIA_REVISION_CHANGED')
   const directory = path.join(workspace, 'runs', 'formal-release-' + job.id.slice(0, 16) + '-' + attempt)
   await mkdir(directory) // Existing attempts are reconciled, never overwritten.
   const feeds = job.payload.feeds
@@ -56,6 +59,7 @@ export async function buildFormalQueuedSite({ job, baseline, workspace, attempt,
   await replace('_headers', policy.headers.replace('production-review-only', 'static-formal-publisher'))
   await replace('robots.txt', policy.robots)
   const receipt = JSON.parse(await readFile(path.join(output, '_publication.json')))
+  assert.equal(receipt.packageMediaRevision, packageMediaRevision, 'FORMAL_PACKAGE_MEDIA_RECEIPT_MISMATCH')
   Object.assign(receipt, { published: true, formalJobId: job.id, contentRevision: manifest.contentRevision,
     withdrawalPolicy: 'A_STATIC_REPUBLISH_NO_HARD_30_MINUTE_GUARANTEE' })
   await replace('_publication.json', JSON.stringify(receipt))
@@ -65,6 +69,6 @@ export async function buildFormalQueuedSite({ job, baseline, workspace, attempt,
   return { directory, output, receipt, receiptSha256: sha(JSON.stringify(receipt)),
     routes: bundle.pages.map(page => page.route), redirects: bundle.redirects, mediaPaths,
     source: { revision: await formalDigest(rewriteApprovedAdditionValues(feeds, additions)),
-      feeds: rewriteApprovedAdditionValues(feeds, additions), manifest,
+      feeds: rewriteApprovedAdditionValues(feeds, additions), manifest, packageMediaRevision,
       media: Object.fromEntries(images.map(image => [image.name, { bytes: image.bytes, rightsEvidence: image.rightsEvidence }])) } }
 }

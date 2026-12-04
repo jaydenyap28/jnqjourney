@@ -5,11 +5,15 @@ import path from 'node:path'
 import {CDN,RECOVERY,RECOVERY_BASE,fingerprint} from './recovery-sources.mjs'
 import {FINAL_DIR,hash} from './recovery-media-inventory-final.mjs'
 import {readApprovedAdditions} from './full-release-media.mjs'
+import packageMedia from '../../cloudflare/static-recovery/package-media-restoration.json' with {type:'json'}
 
 const SHA256=/^[a-f0-9]{64}$/
 const MAX_BYTES=25*1024*1024
 const IMAGE_EXTENSION=/\.(webp|png|jpe?g|gif|avif|svg|ico|bmp)$/i
 const SITE_HOSTS=new Set(['jnqjourney.com','www.jnqjourney.com'])
+export const packageMediaDirectory=new URL('../../cloudflare/static-recovery/package-assets/',import.meta.url)
+export const restoredPackageMediaPaths=new Set(packageMedia.decisions.map(decision=>decision.path))
+export const packageMediaRevision=fingerprint(packageMedia)
 export function isNonContentSdkReference(file,url){
   return /^_next\/static\/chunks\/reactPlayerMux\.[a-f0-9]+\.js$/.test(file)
     &&url==='https://img.litix.io/a.gif'
@@ -26,6 +30,15 @@ export async function readMediaApproval(inventory){
   assert.equal(missing.inventorySha256,approval.inventorySha256,'MISSING_MEDIA_EVIDENCE_INVENTORY_MISMATCH')
   const rows=new Map(inventory.records.map(row=>[row.sha256,row]))
   const decisions=new Map(approval.decisions.map(decision=>[decision.identitySha256,decision]))
+  assert.equal(packageMedia.inventorySha256,approval.inventorySha256,'PACKAGE_MEDIA_INVENTORY_MISMATCH')
+  for(const {source,...decision} of packageMedia.decisions){
+    const row=rows.get(decision.identitySha256)
+    assert.ok(row?.identity===source&&row.owners.length&&row.owners.every(owner=>/^package(?:-option)?:\d+$/.test(owner)),
+      'PACKAGE_MEDIA_SOURCE_MISMATCH')
+    assert.equal(decisions.get(row.sha256)?.disposition,'exclude','PACKAGE_MEDIA_PREVIOUS_DECISION_CHANGED')
+    assert.equal(decision.disposition,'static-copy')
+    decisions.set(row.sha256,decision)
+  }
   for(const identitySha256 of missing.identities){
     const row=rows.get(identitySha256)
     assert.equal(new URL(row.identity).hostname,'i.ibb.co','MISSING_MEDIA_SOURCE_MISMATCH')
@@ -105,7 +118,7 @@ async function verifyLocalPackage(inventory,authorized){
     if(file.startsWith('media/static/')){
       const decision=approvedFiles.get(file)
       assert.ok(decision,'UNAPPROVED_STATIC_IMAGE')
-      if(verifiedRoot&&!additions.has(path.basename(file))){
+      if(verifiedRoot&&!additions.has(path.basename(file))&&!restoredPackageMediaPaths.has('/'+file)){
         const baseline=await lstat(path.join(verifiedRoot,path.basename(file)),{bigint:true})
         const actual=await lstat(source,{bigint:true})
         assert.ok(baseline.isFile()&&!baseline.isSymbolicLink()&&baseline.ino!==0n&&
@@ -156,6 +169,7 @@ if(process.argv[1]?.endsWith('recovery-media-release-gate.mjs')){
     const receipt=JSON.parse(await readFile(path.join(RECOVERY,'deploy/_publication.json'),'utf8'))
     assert.equal(receipt.mediaInventorySha256,inventory.summary.inventorySha256,'PACKAGE_INVENTORY_MISMATCH')
     assert.equal(receipt.mediaApprovalFingerprint,fingerprint(approval),'PACKAGE_MEDIA_APPROVAL_MISMATCH')
+    assert.equal(receipt.packageMediaRevision,packageMediaRevision,'PACKAGE_MEDIA_REVISION_MISMATCH')
   }
   const packageResult=verify?await verifyLocalPackage(inventory,authorized):null
   const report={inventorySha256:inventory.summary.inventorySha256,approvalFilePresent:ownerApprovalPresent,reviewedDecisions:authorized.size,

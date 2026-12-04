@@ -2,9 +2,10 @@ import assert from 'node:assert/strict'
 import {constants} from 'node:fs'
 import {copyFile,link,lstat,mkdir,readFile,readdir,statfs,writeFile} from 'node:fs/promises'
 import path from 'node:path'
+import {fileURLToPath} from 'node:url'
 import {CDN,RECOVERY,RECOVERY_BASE,SUPABASE} from './recovery-sources.mjs'
 import {FINAL_DIR,mediaIdentity} from './recovery-media-inventory-final.mjs'
-import {assertApprovedImageBytes,readMediaApproval,validateMediaApproval} from './recovery-media-release-gate.mjs'
+import {assertApprovedImageBytes,packageMediaDirectory,readMediaApproval,restoredPackageMediaPaths,validateMediaApproval} from './recovery-media-release-gate.mjs'
 import {readApprovedAdditions,rewriteApprovedAdditions,rewriteApprovedAdditionValues} from './full-release-media.mjs'
 
 const placeholder='/placeholder-image.jpg'
@@ -80,6 +81,8 @@ export async function verifyCachedMedia(directory,decision){
   return file
 }
 
+const approvedCacheDirectory=(cache,decision)=>restoredPackageMediaPaths.has(decision.path)?fileURLToPath(packageMediaDirectory):cache
+
 export async function readFinalMediaPlan({verifyCache=true,reuseExistingMedia=false}={}){
   const json=async name=>JSON.parse(await readFile(path.join(FINAL_DIR,name),'utf8'))
   const inventory=await json('inventory.private.json')
@@ -93,7 +96,7 @@ export async function readFinalMediaPlan({verifyCache=true,reuseExistingMedia=fa
   const availableBytes=disk.bavail*disk.bsize
   const requiredBuildBytes=reuseExistingMedia?2*1024**3:3*plan.addedBytes+1024**3
   assert.ok(availableBytes>=requiredBuildBytes,'MEDIA_BUILD_DISK_HEADROOM')
-  if(verifyCache)for(const decision of plan.images.values())await verifyCachedMedia(cache,decision)
+  if(verifyCache)for(const decision of plan.images.values())await verifyCachedMedia(approvedCacheDirectory(cache,decision),decision)
   return {...plan,cache,approval,additions,availableBytes,requiredBuildBytes,inventorySha256:inventory.summary.inventorySha256,
     rewrite:text=>rewriteApprovedAdditions(plan.rewrite(text),additions),
     rewriteValue:value=>rewriteApprovedAdditionValues(plan.rewriteValue(value),additions)}
@@ -113,6 +116,11 @@ export async function linkFinalMediaToExport(directory,plan){
       }
       const decision=plan.images.get('/media/static/'+name)
       assert.ok(decision,'RENDERED_IMAGE_NOT_APPROVED')
+      if(restoredPackageMediaPaths.has(decision.path)){
+        const source=await verifyCachedMedia(fileURLToPath(packageMediaDirectory),decision)
+        await link(source,path.join(target,name))
+        continue
+      }
       const source=path.join(verifiedRoot,name)
       const entry=await lstat(source)
       assert.ok(entry.isFile()&&!entry.isSymbolicLink()&&entry.size===decision.bytes,'VERIFIED_BASELINE_MEDIA_CHANGED')
@@ -121,7 +129,7 @@ export async function linkFinalMediaToExport(directory,plan){
     return paths.size
   }
   for(const decision of plan.images.values()){
-    const source=await verifyCachedMedia(plan.cache,decision)
+    const source=await verifyCachedMedia(approvedCacheDirectory(plan.cache,decision),decision)
     await link(source,path.join(target,path.basename(decision.path)))
   }
 }
@@ -145,7 +153,7 @@ export async function stageFinalMedia(directory,plan){
   const target=path.join(directory,'public/media/static')
   await mkdir(target,{recursive:true})
   for(const decision of plan.images.values()){
-    const source=await verifyCachedMedia(plan.cache,decision)
+    const source=await verifyCachedMedia(approvedCacheDirectory(plan.cache,decision),decision)
     await copyFile(source,path.join(target,path.basename(decision.path)),constants.COPYFILE_EXCL)
   }
 }
@@ -155,14 +163,16 @@ async function populateApprovedCache(){
   await mkdir(cache,{recursive:true})
   let missingBytes=0
   for(const decision of images.values()){
+    if(restoredPackageMediaPaths.has(decision.path))continue
     try{await lstat(path.join(cache,path.basename(decision.path)))}
     catch(error){if(error.code!=='ENOENT')throw error;missingBytes+=decision.bytes}
   }
   assert.ok(availableBytes>=requiredBuildBytes+missingBytes,'MEDIA_CACHE_AND_BUILD_DISK_HEADROOM')
   const stats={reused:0,downloaded:0,downloadedBytes:0}
   for(const decision of images.values()){
-    try{await verifyCachedMedia(cache,decision);stats.reused++;continue}
+    try{await verifyCachedMedia(approvedCacheDirectory(cache,decision),decision);stats.reused++;continue}
     catch(error){if(error.code!=='ENOENT')throw error}
+    assert.ok(!restoredPackageMediaPaths.has(decision.path),'PACKAGE_ORIGINAL_MUST_BE_IN_CHECKOUT')
     const url=new URL(decision.source)
     assert.ok(cacheOrigins.has(url.origin)&&!url.username&&!url.password,'MEDIA_SOURCE_ORIGIN_NOT_APPROVED')
     if(url.origin===SUPABASE)assert.ok(url.pathname.startsWith('/storage/v1/object/public/location-images/'),'SUPABASE_MEDIA_SOURCE_NOT_PUBLIC')
